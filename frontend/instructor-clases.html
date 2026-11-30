@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis clases y cupos · CondoActive</title>
+  <meta name="description" content="Publica clases, revisa inscritos y cierra cupos.">
+  <meta name="theme-color" content="#1A365D">
+  <link rel="icon" href="assets/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-roles="instructor">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <aside class="sidebar">
+    <img class="brand" src="assets/img/logo-oscuro.svg" alt="CondoActive" width="170" height="40">
+    <p class="nav-label">Menú</p>
+    <nav class="nav" aria-label="Menú de Portal de Instructor / Staff"><a href="instructor-clases.html" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg><span class="lbl-full">Mis clases</span><span class="lbl-short">Clases</span></a><a href="instructor-nueva-clase.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="lbl-full">Nueva clase</span><span class="lbl-short">Nueva</span></a><a href="instructor-acceso.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg><span class="lbl-full">Control de acceso</span><span class="lbl-short">Acceso</span></a></nav>
+    <div class="sidebar-user">
+      <div class="user-row"><span class="avatar" aria-hidden="true" data-usuario-iniciales>··</span><div><p class="user-name" data-usuario-nombre>Cargando…</p><p class="user-role" data-usuario-rol></p></div></div>
+      <a class="logout" href="index.html" data-cerrar-sesion><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Cerrar sesión</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar"><p class="topbar-title">Portal de Instructor / Staff</p><div class="topbar-actions"><span class="avatar" aria-hidden="true" data-usuario-iniciales>··</span></div></header>
+    <header class="mobilebar"><img src="assets/img/isotipo.svg" alt="" width="32" height="32"><p class="mobilebar-title" aria-hidden="true">Mis clases</p><a class="icon-btn" href="index.html" aria-label="Cerrar sesión" data-cerrar-sesion><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a></header>
+    <main class="content" id="contenido">
+      <div class="page-head"><div><h1>Mis clases y cupos</h1><p>Publica clases, revisa inscritos y cierra cupos.</p></div><a class="btn btn-primary" href="instructor-nueva-clase.html">Nueva clase</a></div>
+<section class="card flush" aria-labelledby="t-lista"><h2 class="card-title" id="t-lista">Clases publicadas</h2><div id="clases" aria-live="polite" aria-busy="true"><p class="state" role="status">Cargando…</p></div></section>
+    </main>
+  </div>
+</div>
+<script type="module" src="js/pages/instructor-clases.js"></script>
+</body>
+</html>

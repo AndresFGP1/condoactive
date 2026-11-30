@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usuarios y roles · CondoActive</title>
+  <meta name="description" content="Administra quién puede reservar, dictar clases o administrar.">
+  <meta name="theme-color" content="#1A365D">
+  <link rel="icon" href="assets/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-roles="administrador">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <aside class="sidebar">
+    <img class="brand" src="assets/img/logo-oscuro.svg" alt="CondoActive" width="170" height="40">
+    <p class="nav-label">Menú</p>
+    <nav class="nav" aria-label="Menú de Panel de administración"><a href="admin-panel.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl-full">Panel</span><span class="lbl-short">Panel</span></a><a href="admin-amenidades.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl-full">Amenidades</span><span class="lbl-short">Amenidades</span></a><a href="admin-usuarios.html" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="3"/><path d="M17 14.5c3 0 5 1.8 5 4.5"/></svg><span class="lbl-full">Usuarios</span><span class="lbl-short">Usuarios</span></a></nav>
+    <div class="sidebar-user">
+      <div class="user-row"><span class="avatar" aria-hidden="true" data-usuario-iniciales>··</span><div><p class="user-name" data-usuario-nombre>Cargando…</p><p class="user-role" data-usuario-rol></p></div></div>
+      <a class="logout" href="index.html" data-cerrar-sesion><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Cerrar sesión</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar"><p class="topbar-title">Panel de administración</p><div class="topbar-actions"><span class="avatar" aria-hidden="true" data-usuario-iniciales>··</span></div></header>
+    <header class="mobilebar"><img src="assets/img/isotipo.svg" alt="" width="32" height="32"><p class="mobilebar-title" aria-hidden="true">Usuarios y roles</p><a class="icon-btn" href="index.html" aria-label="Cerrar sesión" data-cerrar-sesion><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a></header>
+    <main class="content" id="contenido">
+      <div class="page-head"><div><h1>Usuarios y roles</h1><p>Administra quién puede reservar, dictar clases o administrar.</p></div><button class="btn btn-primary" type="button" id="btn-invitar">Invitar usuario</button></div>
+<section class="card flush" aria-labelledby="t-lista"><div class="card-head"><h2 class="card-title" id="t-lista">Usuarios</h2><div class="inline-filter"><label for="filtro-rol">Filtrar por rol</label><select id="filtro-rol"><option value="">Todos</option><option value="residente">Residentes</option><option value="instructor">Instructores</option><option value="administrador">Administradores</option></select></div></div><div id="usuarios" aria-live="polite" aria-busy="true"><p class="state" role="status">Cargando…</p></div></section>
+    </main>
+  </div>
+</div>
+<dialog class="modal" id="dlg-usuario" aria-labelledby="dlg-usuario-t"><form id="form-usuario" class="modal-box">
+    <h2 id="dlg-usuario-t">Invitar usuario</h2>
+    <div class="form-grid single">
+      <div class="field"><div id="form-error" hidden></div></div>
+      <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" required maxlength="80"></div>
+      <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" required autocomplete="off"></div>
+      <div class="field"><label for="rol">Rol</label><select id="rol" name="rol" required><option value="residente">Residente</option><option value="instructor">Instructor</option><option value="administrador">Administrador</option></select></div>
+      <div class="field"><label for="unidad">Unidad</label><input id="unidad" name="unidad" type="text" aria-describedby="unidad-h" maxlength="20"><p class="hint" id="unidad-h">Por ejemplo, Apto 502. Déjalo vacío para instructores y administradores.</p></div>
+      <div class="field" id="campo-estado" hidden><label for="estado">Estado</label><select id="estado" name="estado"><option value="activo">Activo</option><option value="pendiente">Invitación pendiente</option><option value="inactivo">Inactivo</option></select></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-secondary" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="submit" id="btn-guardar">Enviar invitación</button></div></form></dialog>
+<dialog class="modal" id="dlg-clave" aria-labelledby="dlg-clave-t">
+  <div class="modal-box">
+    <h2 id="dlg-clave-t">Usuario creado</h2>
+    <p class="lead">Entrega esta contraseña temporal a la persona invitada. Por seguridad no se volverá a mostrar.</p><p class="secret" id="clave-temporal"></p>
+    <div class="modal-actions"><button class="btn btn-primary" type="button" data-cerrar>Entendido</button></div>
+  </div>
+</dialog>
+<script type="module" src="js/pages/admin-usuarios.js"></script>
+</body>
+</html>

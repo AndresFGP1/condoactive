@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amenidades · CondoActive</title>
+  <meta name="description" content="Crea, edita y desactiva las amenidades de la copropiedad.">
+  <meta name="theme-color" content="#1A365D">
+  <link rel="icon" href="assets/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-roles="administrador">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <aside class="sidebar">
+    <img class="brand" src="assets/img/logo-oscuro.svg" alt="CondoActive" width="170" height="40">
+    <p class="nav-label">Menú</p>
+    <nav class="nav" aria-label="Menú de Panel de administración"><a href="admin-panel.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl-full">Panel</span><span class="lbl-short">Panel</span></a><a href="admin-amenidades.html" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl-full">Amenidades</span><span class="lbl-short">Amenidades</span></a><a href="admin-usuarios.html"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="3"/><path d="M17 14.5c3 0 5 1.8 5 4.5"/></svg><span class="lbl-full">Usuarios</span><span class="lbl-short">Usuarios</span></a></nav>
+    <div class="sidebar-user">
+      <div class="user-row"><span class="avatar" aria-hidden="true" data-usuario-iniciales>··</span><div><p class="user-name" data-usuario-nombre>Cargando…</p><p class="user-role" data-usuario-rol></p></div></div>
+      <a class="logout" href="index.html" data-cerrar-sesion><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Cerrar sesión</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar"><p class="topbar-title">Panel de administración</p><div class="topbar-actions"><span class="avatar" aria-hidden="true" data-usuario-iniciales>··</span></div></header>
+    <header class="mobilebar"><img src="assets/img/isotipo.svg" alt="" width="32" height="32"><p class="mobilebar-title" aria-hidden="true">Amenidades</p><a class="icon-btn" href="index.html" aria-label="Cerrar sesión" data-cerrar-sesion><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a></header>
+    <main class="content" id="contenido">
+      <div class="page-head"><div><h1>Amenidades</h1><p>Crea, edita y desactiva las amenidades de la copropiedad.</p></div><button class="btn btn-primary" type="button" id="btn-nueva">Nueva amenidad</button></div>
+<section class="card flush" aria-labelledby="t-lista"><h2 class="card-title" id="t-lista">Listado de amenidades</h2><div id="amenidades" aria-live="polite" aria-busy="true"><p class="state" role="status">Cargando…</p></div></section>
+    </main>
+  </div>
+</div>
+<dialog class="modal" id="dlg-amenidad" aria-labelledby="dlg-amenidad-t"><form id="form-amenidad" class="modal-box">
+    <h2 id="dlg-amenidad-t">Nueva amenidad</h2><div class="form-grid single">
+  <div class="field"><div id="form-error" hidden></div></div>
+  <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" required maxlength="60"></div>
+  <div class="field"><label for="imagen">Ilustración</label><select id="imagen" name="imagen" required><option value="tenis">Cancha de tenis</option><option value="piscina">Piscina</option><option value="gimnasio">Gimnasio</option></select></div>
+  <div class="field"><label for="aforo_max">Aforo máximo (personas)</label><input id="aforo_max" name="aforo_max" type="number" required aria-describedby="aforo_max-h" min="1" inputmode="numeric"><p class="hint" id="aforo_max-h">El sistema bloquea nuevas reservas al llegar a este límite.</p></div>
+  <div class="field"><label for="hora_apertura">Hora de apertura</label><input id="hora_apertura" name="hora_apertura" type="time" required ></div>
+  <div class="field"><label for="hora_cierre">Hora de cierre</label><input id="hora_cierre" name="hora_cierre" type="time" required ></div>
+  <div class="field"><label for="valor_uso">Valor por uso (COP)</label><input id="valor_uso" name="valor_uso" type="number" aria-describedby="valor_uso-h" min="0" step="500" inputmode="numeric"><p class="hint" id="valor_uso-h">Solo se aplica si activas el cobro adicional.</p></div>
+  <div class="field"><label class="check"><input type="checkbox" id="cobro_adicional" name="cobro_adicional"> Cobro adicional por uso</label></div>
+  <div class="field"><label class="check"><input type="checkbox" id="permite_clases" name="permite_clases"> Permite clases</label></div>
+  <div class="field"><label class="check"><input type="checkbox" id="activa" name="activa" checked> Amenidad activa</label></div>
+</div>
+    <div class="modal-actions"><button class="btn btn-secondary" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="submit" id="btn-guardar">Guardar</button></div></form></dialog>
+<script type="module" src="js/pages/admin-amenidades.js"></script>
+</body>
+</html>
