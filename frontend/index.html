@@ -14,34 +14,28 @@
 <main class="login" id="contenido">
   <section class="login-brand" aria-label="Presentación de CondoActive">
     <img class="hero" src="assets/img/hero.svg" alt="Ilustración de edificios residenciales de noche con ventanas iluminadas y una luna" width="800" height="1000">
-    <a class="brand" href="index.html"><img src="assets/img/logo-oscuro.svg" alt="CondoActive" width="170" height="40"></a>
+    <img class="brand" src="assets/img/logo-oscuro.svg" alt="CondoActive" width="170" height="40">
     <div class="tagline"><p class="tagline-title">Tu comunidad, siempre activa</p><p>Reserva, paga y accede a las amenidades de tu condominio.</p></div>
   </section>
   <section class="login-panel" aria-labelledby="t-login">
-    <form class="login-form" action="residente-catalogo.html" method="get">
-      <div><h1 id="t-login">Ingresa a tu cuenta</h1><p class="lead">Elige tu perfil para explorar el prototipo.</p></div>
-      <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" value="residente@condominio.co" aria-describedby="correo-h"><p class="hint" id="correo-h">Usaremos este correo para enviarte confirmaciones.</p></div>
-      <div class="field"><label for="clave">Contraseña</label><input id="clave" name="clave" type="password" value="••••••••••" aria-describedby="clave-h"><p class="hint" id="clave-h">Mínimo 8 caracteres.</p></div>
-      <button class="btn btn-primary btn-block" type="submit">Ingresar como Residente</button>
-      <a class="btn btn-secondary btn-block" href="instructor-clases.html">Ingresar como Instructor / Staff</a>
-      <a class="btn btn-secondary btn-block" href="admin-panel.html">Ingresar como Administrador</a>
-      <a class="link" href="#recuperar">¿Olvidaste tu contraseña?</a>
+    <form class="login-form" id="form-login" novalidate>
+      <div><h1 id="t-login">Ingresa a tu cuenta</h1><p class="lead">Usa tu correo y contraseña del condominio.</p></div>
+      <div id="login-msg" hidden></div>
+      <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" required aria-describedby="correo-h" autocomplete="username"><p class="hint" id="correo-h">Usa el correo con el que te registró la administración.</p></div>
+      <div class="field"><label for="password">Contraseña</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
+      <button class="btn btn-primary btn-block" type="submit" id="btn-login">Ingresar</button>
+      <details class="callout-details">
+        <summary>Cuentas de prueba</summary>
+        <div class="stack">
+          <button class="btn btn-secondary btn-block" type="button" data-demo="residente@condominio.co|Residente123">Usar cuenta de Residente</button>
+          <button class="btn btn-secondary btn-block" type="button" data-demo="instructor@condominio.co|Instructor123">Usar cuenta de Instructor</button>
+          <button class="btn btn-secondary btn-block" type="button" data-demo="admin@condominio.co|Admin12345">Usar cuenta de Administrador</button>
+        </div>
+      </details>
+      <p class="hint">¿Problemas para ingresar? Comunícate con la administración de tu condominio.</p>
     </form>
   </section>
 </main>
-<div class="modal" id="recuperar" role="dialog" aria-modal="true" aria-labelledby="recuperar-t">
-  <a class="modal-backdrop" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
-  <div class="modal-box">
-    <h2 id="recuperar-t">Recupera tu contraseña</h2><form id="f-recuperar" action="#recuperacion-enviada" method="get" class="form-grid" style="grid-template-columns:1fr"><div class="field"><label for="rec-correo">Correo electrónico</label><input id="rec-correo" name="rec-correo" type="email" value="residente@condominio.co" aria-describedby="rec-correo-h"><p class="hint" id="rec-correo-h">Te enviaremos un enlace para crear una nueva contraseña.</p></div></form>
-    <div class="modal-actions"><a class="btn btn-secondary" href="#cerrar">Cancelar</a><button class="btn btn-primary" type="submit" form="f-recuperar">Enviar instrucciones</button></div>
-  </div>
-</div>
-<div class="modal" id="recuperacion-enviada" role="dialog" aria-modal="true" aria-labelledby="recuperacion-enviada-t">
-  <a class="modal-backdrop" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
-  <div class="modal-box">
-    <h2 id="recuperacion-enviada-t">Revisa tu correo</h2><div class="modal-ok">✓ Enviamos las instrucciones a tu correo.</div>
-    <div class="modal-actions"><a class="btn btn-primary" href="index.html">Volver al ingreso</a></div>
-  </div>
-</div>
+<script type="module" src="js/pages/login.js"></script>
 </body>
 </html>
